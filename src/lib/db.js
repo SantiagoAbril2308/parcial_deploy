@@ -1,11 +1,19 @@
+// Ruta del archivo: src/lib/db.js
+
 import { Pool } from 'pg';
 
-const pool = new Pool({
-  user: process.env.DB_USER,
-  host: process.env.DB_HOST,
-  database: process.env.DB_NAME,
-  password: process.env.DB_PASSWORD,
-  port: process.env.DB_PORT,
-});
+let pool;
+
+// Verificamos si ya existe una instancia del pool para evitar crear múltiples conexiones
+// durante el desarrollo con hot-reloading.
+if (!global._pgPool) {
+    global._pgPool = new Pool({
+        connectionString: process.env.DATABASE_URL,
+        ssl: {
+            rejectUnauthorized: false
+        }
+    });
+}
+pool = global._pgPool;
 
 export default pool;
