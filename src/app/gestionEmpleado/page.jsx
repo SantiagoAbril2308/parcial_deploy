@@ -15,7 +15,7 @@ const HomePage = () => {
   const [newClient, setNewClient] = useState({ nombre: '', cc: '', telefono: '' });
   const [newOrder, setNewOrder] = useState({ cliente: '', producto: '', cantidad: '' });
 
-  // Función para mostrar un mensaje y ocultarlo después de 3 segundos
+
   const showStatusMessage = (message, type) => {
     setStatusMessage({ message, type });
     setTimeout(() => {
@@ -70,7 +70,7 @@ const HomePage = () => {
 
       showStatusMessage('Cliente registrado exitosamente', 'success');
       setNewClient({ nombre: '', cc: '', telefono: '' });
-      fetchData(); // Vuelve a cargar los datos para actualizar la UI
+      fetchData(); 
     } catch (error) {
       console.error('Error al registrar cliente:', error);
       showStatusMessage(`Error: ${error.message}`, 'error');
@@ -119,7 +119,7 @@ const HomePage = () => {
     
       showStatusMessage('Pedido registrado exitosamente', 'success');
       setNewOrder({ cliente: '', producto: '', cantidad: '' });
-      fetchData(); // Vuelve a cargar los datos para actualizar la UI
+      fetchData(); 
     } catch (error) {
       console.error('Error al registrar pedido:', error);
       showStatusMessage(`Error al registrar pedido: ${error.message}`, 'error');

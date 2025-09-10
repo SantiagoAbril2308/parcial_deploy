@@ -11,12 +11,14 @@ const HomePage = () => {
     ventasTotales: 0,
   });
   const [statusMessage, setStatusMessage] = useState({ message: '', type: '' });
-  // Corregido: Inicializar con valores numéricos para evitar el error NaN
+
+  
   const [newProduct, setNewProduct] = useState({ nombre: '', stock: 0, valor: 0 });
-  // Corregido: Añadido el campo 'cliente'
+
+
   const [newOrder, setNewOrder] = useState({ cliente: '', producto: '', cantidad: '' });
 
-  // Función para obtener todos los datos del dashboard desde la API
+  // Funciones para obtener los datos
   const fetchData = async () => {
     try {
       const response = await fetch('/api/dashboard-data', {
@@ -41,7 +43,7 @@ const HomePage = () => {
     }
   };
 
-  // Se obtienen los datos al cargar el componente
+  // Se obtienen los datos al cargar
   useEffect(() => {
     fetchData();
   }, []);
@@ -50,7 +52,7 @@ const HomePage = () => {
     e.preventDefault();
     setStatusMessage({ message: 'Registrando producto...', type: 'info' });
     try {
-      // Validar que el valor sea un número y el nombre no esté vacío
+      
       if (isNaN(newProduct.valor) || newProduct.valor === null) {
         throw new Error('El valor del producto debe ser un número.');
       }
@@ -72,7 +74,7 @@ const HomePage = () => {
       }
       setStatusMessage({ message: 'Producto registrado exitosamente', type: 'success' });
       setNewProduct({ nombre: '', stock: 0, valor: 0 });
-      fetchData(); // Vuelve a cargar los datos para actualizar la UI
+      fetchData();
     } catch (error) {
       console.error('Error al registrar producto:', error);
       setStatusMessage({ message: `Error al registrar producto: ${error.message}`, type: 'error' });
@@ -83,7 +85,7 @@ const HomePage = () => {
     setStatusMessage({ message: 'Registrando pedido...', type: 'info' });
   
     try {
-      // Buscar la información del producto y cliente
+      
       const productInfo = dashboardData.productos.find(p => p.nombre === newOrder.producto);
       const clientInfo = dashboardData.clientes.find(c => c.nombre === newOrder.cliente);
   
@@ -101,7 +103,7 @@ const HomePage = () => {
         throw new Error('La cantidad debe ser un número válido mayor que cero.');
       }
   
-      // const totalCalculado = cantidadNumerica * productInfo.valor; // El procedimiento almacenado calcula el total
+
   
       const response = await fetch('/api/pedidos', {
         method: 'POST',
@@ -109,7 +111,7 @@ const HomePage = () => {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          // Ahora enviamos el nombre del producto, no el ID
+         
           producto: productInfo.nombre, 
           cantidad: cantidadNumerica,
         }),
@@ -122,7 +124,7 @@ const HomePage = () => {
     
       setStatusMessage({ message: 'Pedido registrado exitosamente', type: 'success' });
       setNewOrder({ cliente: '', producto: '', cantidad: '' });
-      fetchData(); // Vuelve a cargar los datos para actualizar la UI
+      fetchData(); 
     } catch (error) {
       console.error('Error al registrar pedido:', error);
       setStatusMessage({ message: `Error al registrar pedido: ${error.message}`, type: 'error' });

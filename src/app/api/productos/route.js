@@ -13,8 +13,7 @@ export async function POST(request) {
             [nombre, stock, valor]
         );
 
-        // Si el procedimiento se ejecuta correctamente, devolvemos una respuesta de éxito.
-        // No es necesario verificar 'result.rows' ya que los procedimientos no devuelven datos.
+        
         return NextResponse.json({ message: 'Producto insertado con éxito' }, { status: 201 });
 
     } catch (error) {

@@ -1,33 +1,25 @@
 import { NextResponse } from 'next/server';
 import pool from '../../../lib/db';
 
-// El modelo de datos del dashboard.
-// Asume que las tablas y columnas existen en la base de datos.
-// Se recomienda usar Promise.all para ejecutar todas las consultas en paralelo.
-// Esto mejora el rendimiento general de la aplicación.
 
 export async function POST(request) {
     try {
         const { email, password } = await request.json();
 
-        // 1. Buscar el usuario por su correo electrónico
+       
         const result = await pool.query('SELECT * FROM usuarios WHERE email = $1', [email]);
         const user = result.rows[0];
 
-        // Si el usuario no existe, devolvemos un error.
         if (!user) {
             return NextResponse.json({ message: 'Usuario no encontrado' }, { status: 404 });
         }
 
-        // ADVERTENCIA DE SEGURIDAD: Esta comparación es extremadamente insegura.
-        // No está hasheando la contraseña, lo que la hace vulnerable.
-        // Se recomienda encarecidamente usar una librería como bcryptjs para hashear.
+        
         if (password !== user.password) {
             return NextResponse.json({ message: 'Credenciales inválidas' }, { status: 401 });
         }
 
-        // Si todo es correcto, devolvemos una respuesta de éxito.
-        // Considera no devolver toda la información del usuario por seguridad.
+       
         return NextResponse.json({ message: 'Inicio de sesión exitoso', user }, { status: 200 });
 
     } catch (error) {
@@ -38,7 +30,7 @@ export async function POST(request) {
 
 export async function GET() {
     try {
-        // Ejecuta todas las consultas a la base de datos de forma paralela.
+       
         const [
             productosResult,
             pedidosResult,
